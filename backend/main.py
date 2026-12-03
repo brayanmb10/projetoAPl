@@ -1,3 +1,11 @@
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
+from rotas import clientes, senioridade, tatuadores, agendamentos
+import os
+
+app = FastAPI()
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],      # "*" = qualquer origem (usado em desenvolvimento)
@@ -5,14 +13,13 @@ app.add_middleware(
     allow_headers=["*"],      # permite todos os cabeçalhos
 )
 
+os.makedirs("uploads", exist_ok=True)
+app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
+
 app.include_router(clientes.router)
-
-
-@app.get("/")
-def inicio():
-    return {"mensagem": "API do estúdio de tatuagem funcionando!"}
-
-app.include_router(clientes.router)  # registra as rotas de clientes na API
+app.include_router(senioridade.router)
+app.include_router(tatuadores.router)
+app.include_router(agendamentos.router)
 
 
 @app.get("/")                # define que essa função responde ao endereço "/"

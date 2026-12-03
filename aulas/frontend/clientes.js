@@ -79,3 +79,10 @@ function preencherFormularioEdicao(cliente) {
   botaoSubmit.classList.remove('btn-primary')
   botaoSubmit.classList.add('btn-success')
 }
+
+async function deletarCliente(id) {
+  if (!confirm('Tem certeza que deseja excluir este cliente?')) return
+
+  await fetch(`${API}/clientes/${id}`, { method: 'DELETE' })
+  listarClientes()
+}
