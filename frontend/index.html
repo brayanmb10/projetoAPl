@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tatu — Gestão para estúdios de tatuagem</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #28372f;
+      --muted: #6f7165;
+      --paper: #f5f0e6;
+      --sage: #d6dfb8;
+      --clay: #e5ad8f;
+      --line: rgba(40, 55, 47, .14);
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", sans-serif;
+    }
+
+    .navbar {
+      background: var(--ink);
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      width: 2rem;
+      height: 2rem;
+      margin-right: .55rem;
+      place-items: center;
+      border-radius: 50% 50% 50% .55rem;
+      background: var(--sage);
+      color: var(--ink);
+      font-weight: 800;
+      transform: rotate(-8deg);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 82% 18%, rgba(212, 139, 107, .25), transparent 34%),
+        radial-gradient(ellipse at 16% 90%, rgba(214, 223, 184, .12), transparent 42%),
+        var(--ink);
+      color: white;
+    }
+
+    .hero::after {
+      position: absolute;
+      top: -20%;
+      right: -9%;
+      width: clamp(17rem, 38vw, 32rem);
+      aspect-ratio: 1;
+      border: 1px solid rgba(245, 240, 230, .18);
+      border-radius: 48% 52% 62% 38% / 50% 38% 62% 50%;
+      background: radial-gradient(circle at 42% 55%, rgba(214, 223, 184, .08), transparent 64%);
+      content: "";
+      pointer-events: none;
+      transform: rotate(22deg);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      padding-top: 6.5rem;
+      padding-bottom: 6.5rem;
+    }
+
+    .eyebrow {
+      color: var(--sage);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      font-size: clamp(3rem, 7vw, 6.2rem);
+      font-weight: 750;
+      letter-spacing: -.065em;
+      line-height: .98;
+    }
+
+    .hero h1 span {
+      color: var(--clay);
+    }
+
+    .hero p {
+      max-width: 540px;
+      color: rgba(255, 255, 255, .72);
+      font-size: 1.15rem;
+      line-height: 1.7;
+    }
+
+    .btn-sage {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .btn-sage:hover {
+      background: #e5ebd1;
+      border-color: #e5ebd1;
+      color: var(--ink);
+    }
+
+    .hero-note {
+      color: rgba(255, 255, 255, .55);
+      font-size: .85rem;
+    }
+
+    .section-space {
+      padding-block: 5rem;
+    }
+
+    .section-label {
+      color: #55684e;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .feature-card {
+      height: 100%;
+      padding: 1.6rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, .55);
+    }
+
+    .feature-number {
+      display: grid;
+      width: 2.5rem;
+      height: 2.5rem;
+      margin-bottom: 2.5rem;
+      place-items: center;
+      border-radius: .75rem .75rem .75rem .25rem;
+      background: var(--sage);
+      font-weight: 700;
+    }
+
+    .feature-card p,
+    .closing-copy {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .closing {
+      background: #e8e7d8;
+    }
+
+    footer {
+      background: var(--ink);
+      color: rgba(255, 255, 255, .62);
+    }
+
+    @media (max-width: 575.98px) {
+      .hero-copy {
+        padding-top: 4.5rem;
+        padding-bottom: 4.5rem;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .section-space {
+        padding-block: 6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand">
+    <div class="container py-2">
+      <a class="navbar-brand text-white fw-bold d-flex align-items-center" href="index.html">
+        <span class="brand-mark">T</span> Tatu
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <a href="login.html" class="btn btn-link text-white text-decoration-none">Entrar</a>
+        <a href="cadastro.html" class="btn btn-sage rounded-pill px-3">Criar conta</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="eyebrow mb-4">Um cuidado mais leve para o dia a dia do estúdio</div>
+          <h1>Cuide do estúdio. <span>Deixe a arte florescer.</span></h1>
+          <p class="mt-4 mb-4">
+            Clientes, equipe, estilos e agendamentos em um só lugar — para os detalhes da rotina
+            ficarem em ordem e sobrar espaço para cuidar de cada ideia que chega ao estúdio.
+          </p>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <a href="cadastro.html" class="btn btn-sage btn-lg rounded-pill px-4">Organize seu estúdio <span aria-hidden="true">→</span></a>
+            <span class="hero-note">Feito para o ritmo real de um estúdio.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section-space">
+      <div class="row align-items-end mb-4 mb-lg-5">
+        <div class="col-lg-7">
+          <div class="section-label mb-3">Uma base para a rotina</div>
+          <h2 class="display-6 fw-bold mb-0">Cada detalhe no lugar. Mais presença em cada sessão.</h2>
+        </div>
+        <div class="col-lg-4 offset-lg-1 mt-3 mt-lg-0">
+          <p class="closing-copy mb-0">Reúna as informações da equipe e dos atendimentos sem perder o jeito próprio de trabalhar do seu estúdio.</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-3">
+          <article class="feature-card">
+            <div class="feature-number">01</div>
+            <h3 class="h5 fw-bold">Clientes</h3>
+            <p class="mb-0">Consulte contatos e dados importantes sem precisar revirar mensagens antigas.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <article class="feature-card">
+            <div class="feature-number">02</div>
+            <h3 class="h5 fw-bold">Agendamentos</h3>
+            <p class="mb-0">Reúna horário, valor e descrição de cada sessão para acompanhar a agenda com clareza.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <article class="feature-card">
+            <div class="feature-number">03</div>
+            <h3 class="h5 fw-bold">Tatuadores</h3>
+            <p class="mb-0">Tenha os dados dos artistas e suas especialidades à mão ao organizar o trabalho.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <article class="feature-card">
+            <div class="feature-number">04</div>
+            <h3 class="h5 fw-bold">Estilos</h3>
+            <p class="mb-0">Organize os estilos do estúdio e associe cada um aos tatuadores que os praticam.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing section-space">
+      <div class="container py-lg-3">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <div class="section-label mb-3">Cuidado que cresce junto</div>
+            <h2 class="display-6 fw-bold mb-2">Abra espaço para o que faz seu estúdio florescer.</h2>
+            <p class="closing-copy mb-0">Comece reunindo clientes, equipe, estilos e agendamentos em um só lugar.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="cadastro.html" class="btn btn-dark btn-lg rounded-pill px-4">Criar minha conta <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span class="text-white fw-semibold">Tatu</span>
+      <span>Cuide do estúdio. Deixe a arte florescer.</span>
+    </div>
+  </footer>
+</body>
+</html>

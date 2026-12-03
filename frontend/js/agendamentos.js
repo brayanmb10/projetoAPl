@@ -1,4 +1,5 @@
 const API = 'http://127.0.0.1:8000'
+protegerPagina()
 const formAgendamento = document.getElementById('form-agendamento')
 const botaoSubmit = document.getElementById('btn-submit-agendamento')
 const blocoStatus = document.getElementById('bloco-status')
@@ -13,7 +14,7 @@ function limparFormulario() {
 }
 
 async function carregarClientes() {
-  const resposta = await fetch(`${API}/clientes`)
+  const resposta = await fetchAutenticado(`${API}/clientes`)
   const clientes = await resposta.json()
   const select = document.getElementById('idcliente')
   select.innerHTML = '<option value="">Cliente...</option>'
@@ -21,7 +22,7 @@ async function carregarClientes() {
 }
 
 async function carregarTatuadores() {
-  const resposta = await fetch(`${API}/tatuadores`)
+  const resposta = await fetchAutenticado(`${API}/tatuadores`)
   const tatuadores = await resposta.json()
   const select = document.getElementById('idtatuador')
   select.innerHTML = '<option value="">Tatuador...</option>'
@@ -31,7 +32,7 @@ carregarClientes()
 carregarTatuadores()
 
 async function listarAgendamentos() {
-  const resposta = await fetch(`${API}/agendamentos`)
+  const resposta = await fetchAutenticado(`${API}/agendamentos`)
   const agendamentos = await resposta.json()
   const corpo = document.getElementById('corpo-tabela')
   corpo.innerHTML = ''
@@ -57,9 +58,9 @@ formAgendamento.addEventListener('submit', async (e) => {
   const idAgendamento = formAgendamento.dataset.idAgendamento
   let idParaUpload = idAgendamento
   if (idAgendamento) {
-    await fetch(`${API}/agendamentos/${idAgendamento}`, {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(agendamento)})
+    await fetchAutenticado(`${API}/agendamentos/${idAgendamento}`, {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(agendamento)})
   } else {
-    const resposta = await fetch(`${API}/agendamentos`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(agendamento)})
+    const resposta = await fetchAutenticado(`${API}/agendamentos`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(agendamento)})
     const dados = await resposta.json()
     idParaUpload = dados.idagendamento
   }
@@ -68,7 +69,7 @@ formAgendamento.addEventListener('submit', async (e) => {
   if (arquivo) {
     const formData = new FormData()
     formData.append('arquivo', arquivo)
-    await fetch(`${API}/agendamentos/${idParaUpload}/desenho`, {method: 'POST', body: formData})
+    await fetchAutenticado(`${API}/agendamentos/${idParaUpload}/desenho`, {method: 'POST', body: formData})
   }
 
   limparFormulario()
@@ -92,6 +93,6 @@ function preencherFormularioEdicao(agendamento) {
 
 async function deletarAgendamento(id) {
   if (!confirm('Tem certeza que deseja excluir este agendamento?')) return
-  await fetch(`${API}/agendamentos/${id}`, {method: 'DELETE'})
+  await fetchAutenticado(`${API}/agendamentos/${id}`, {method: 'DELETE'})
   listarAgendamentos()
 }

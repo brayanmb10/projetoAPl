@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel — Tatu</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #28372f;
+      --muted: #6f7165;
+      --paper: #f5f0e6;
+      --sage: #d6dfb8;
+      --line: rgba(40, 55, 47, .14);
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", sans-serif;
+    }
+
+    .navbar {
+      background: var(--ink);
+    }
+
+    .dashboard-intro {
+      padding-block: 4rem 2rem;
+    }
+
+    .eyebrow {
+      color: #55684e;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .dashboard-card {
+      display: block;
+      height: 100%;
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem 1rem 1rem .35rem;
+      background: rgba(255, 255, 255, .72);
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .dashboard-card:hover {
+      color: var(--ink);
+      box-shadow: 0 .75rem 2rem rgba(40, 55, 47, .1);
+      transform: translateY(-3px);
+    }
+
+    .dashboard-card span {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .dashboard-card strong {
+      display: block;
+      margin-bottom: .45rem;
+      font-size: 1.15rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-dark">
+    <div class="container py-2">
+      <a class="navbar-brand fw-bold" href="dashboard.html">Tatu</a>
+      <button type="button" onclick="sair()" class="btn btn-outline-light btn-sm">Sair</button>
+    </div>
+  </nav>
+
+  <main class="container pb-5">
+    <header class="dashboard-intro">
+      <div class="eyebrow mb-3">Cuidado que cresce junto</div>
+      <h1 class="display-5 fw-bold">Seu estúdio, em boas mãos.</h1>
+      <p class="col-lg-7 fs-5 text-secondary">Escolha por onde começar e acompanhe os detalhes que mantêm a rotina em movimento.</p>
+    </header>
+
+    <section class="row g-3" aria-label="Áreas do estúdio">
+      <div class="col-md-6 col-lg-4">
+        <a class="dashboard-card" href="clientes.html">
+          <strong>Clientes</strong>
+          <span>Encontre contatos e informações importantes.</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="dashboard-card" href="tatuadores.html">
+          <strong>Tatuadores</strong>
+          <span>Consulte a equipe e os estilos de cada artista.</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="dashboard-card" href="agendamentos.html">
+          <strong>Agendamentos</strong>
+          <span>Organize horários, valores e detalhes das sessões.</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="dashboard-card" href="senioridade.html">
+          <strong>Senioridade</strong>
+          <span>Gerencie os níveis profissionais da equipe.</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="dashboard-card" href="estilos.html">
+          <strong>Estilos</strong>
+          <span>Organize as especialidades do estúdio.</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script>protegerPagina()</script>
+</body>
+</html>
